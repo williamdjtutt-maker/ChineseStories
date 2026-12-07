@@ -1,0 +1,209 @@
+# Technical Architecture & Developer Documentation
+
+**App Identity:** Literary Zen & Ink (文禅墨香) — Minimalist Chinese HSK Reader & Trainer
+
+**Target Environment:** 100% Client-Side Single Page Application (SPA)
+
+**Target Viewport:** Mobile-First, max-width container (`480px`) centered on desktop
+
+---
+
+## 1. System Architecture & Technical Constraints
+
+### Tech Stack Specifications
+
+* **Frontend Core:** Vanilla HTML5, CSS3 (Modern Flexbox/Grid, CSS Custom Properties), Modern JavaScript (ES6+ Modules).
+* **Storage Layer:** Browser `localStorage` for session-persistent state management. Zero remote database or cloud dependencies.
+* **Audio Engine:** Web Speech API (`window.speechSynthesis`) configured with target voice locale `zh-CN`. Zero external media assets required.
+* **Scope Lock:** Data structures and UX flows strictly bounded to **HSK 1, HSK 2, and HSK 3**.
+
+---
+
+## 2. Global Design System & UI Tokens
+
+### Color Palette Specification
+
+```css
+:root {
+  /* Surface & Canvas Tones */
+  --bg-xuan-paper:    #F6F3EB; /* Primary background: non-glare parchment */
+  --surface-clay:     #ECE9E0; /* Card & section background: soft clay */
+  --border-line-art:  #DDD8CB; /* Structural borders: subtle rules */
+
+  /* Ink & Typography Tones */
+  --ink-primary:      #232726; /* Body text: ground charcoal calligraphy ink */
+  --text-muted:       #6E726E; /* Labels & metadata */
+
+  /* Accent Tones */
+  --seal-cinnabar:    #B84A39; /* Primary accent: traditional red seal stamp */
+  --pine-sage:        #4A6055; /* Secondary accent: muted botanical pine green */
+}
+
+```
+
+### Typography Hierarchy
+
+* **Primary Narrative & Hanzi:** Serif stack — Hanzi in `Songti` (宋体) or `KaiTi` (楷体); English/Pinyin in `EB Garamond` or `Georgia`.
+* **Technical Labels & UI Specs:** Clean Sans-serif — `Inter`, `system-ui`, or `-apple-system`.
+* **Global Text Dynamics:** Line height default `1.8`, generous margins, no drop shadows (flat elevation model).
+
+---
+
+## 3. Data Model & State Specifications
+
+### LocalStorage Schema (`hsk_reader_state_v1`)
+
+```json
+{
+  "activeLevel": "hsk1",
+  "levels": {
+    "hsk1": {
+      "completedUnits": [1, 2],
+      "unlockedChapters": [1, 2],
+      "unitScores": {
+        "1": 100,
+        "2": 95
+      }
+    },
+    "hsk2": {
+      "completedUnits": [],
+      "unlockedChapters": [1],
+      "unitScores": {}
+    },
+    "hsk3": {
+      "completedUnits": [],
+      "unlockedChapters": [1],
+      "unitScores": {}
+    }
+  }
+}
+
+```
+
+### Progression Rules
+
+1. Every HSK Level contains 15 discrete units (20 vocabulary words per unit).
+2. Completing Unit $N$ with a score $\ge 80\%$ triggers:
+* Addition of $N$ to `completedUnits`.
+* Unlocking of Chapter $N$ (`unlockedChapters.push(N)`).
+* Recording of high score in `unitScores`.
+
+
+
+---
+
+## 4. Screen-by-Screen UI Architecture & Layout Specs
+
+```
+                    ┌──────────────────────────────────────────┐
+                    │           LEVEL HUB (HSK 1 - 3)          │
+                    └────────────────────┬─────────────────────┘
+                                         │
+                      ┌──────────────────┴──────────────────┐
+                      ▼                                     ▼
+       ┌───────────────────────────────┐     ┌───────────────────────────────┐
+       │     FEATURE 1: DICTATION      │     │       FEATURE 2: BOOKS        │
+       ├───────────────────────────────┤     ├───────────────────────────────┤
+       │  Unit 1  (Words 1 - 20)       │     │  5 Genre Books                │
+       │  Unit 2  (Words 21 - 40)      │     │  Ch. 1: Words 1 - 20 [Unlocked]│
+       │  Unit 3  (Words 41 - 60)...   │     │  Ch. 2: Words 1 - 40 [Locked] │
+       └───────────────────────────────┘     └───────────────────────────────┘
+
+```
+
+---
+
+### View A: Level Hub (The Cover & Spine)
+
+* **Visual Theme:** Boxed set of three thread-bound classic volumes resting on clean paper background.
+* **Layout Structure:**
+* **Header:** Vertical or centered calligraphic title: `HSK Reader · 汉语阶梯阅读`.
+* **Volume Selectors:** 3 stacked or vertical cards (`HSK 1`, `HSK 2`, `HSK 3`).
+* Background: `--surface-clay` (`#ECE9E0`).
+* Border: `--border-line-art` (`#DDD8CB`).
+* Display Elements: Roman numeral label (`Volume I: HSK 1`), total vocabulary count, and completion progress.
+* Status Indicator: Stamp icon in `--seal-cinnabar` (`#B84A39`) indicating unlocked/completed units (e.g., `12/15 Unlocked`).
+
+
+
+
+* **Interaction:** Selecting a volume sets `activeLevel` and transitions to View B via horizontal page slide.
+
+---
+
+### View B: Main Dashboard (The Table of Contents)
+
+* **Visual Theme:** Clean title page inside an opened volume.
+* **Layout Structure:**
+* **Top Navigation:** Minimalist bar with `← Volumes` back-navigation on the left and an active level indicator (`Volume I: HSK 1`) rendered in `--pine-sage` (`#4A6055`).
+* **Primary Tile Grid:** Two prominent ink-printed rectangular tiles:
+* **Left Tile — 🎧 听写 (Dictation Mode):** Shows current active unit queue (e.g., *Unit 3: Words 41–60*).
+* **Right Tile — 📖 阅览 (Story Books):** Shows library status (e.g., *5 Genre Books Available*).
+
+
+
+
+
+---
+
+### View C: Dictation Engine
+
+* **Visual Theme:** Traditional textbook exercise index and flashcard desk.
+
+#### 1. Unit Selection Grid
+
+* Presented as a numbered index list (*Exercise I: Words 1–20*, *Exercise II: Words 21–40*).
+* Completed units display a round Cinnabar Red seal impression (`印章`) in the top-right corner with the score percentage.
+
+#### 2. Flashcard Interface
+
+* **Card Container:** `--surface-clay` surface, rounded edges, thin `--border-line-art` border.
+* **Audio Trigger:** Central circular button in `--pine-sage` containing a audio speaker icon or Chinese character `听`.
+* **State Operations:**
+* **Front Mode:** Plays Web Speech audio automatically upon card display. Displays tone-marked Pinyin in muted Cinnabar Red (`#B84A39`) and an optional low-contrast English definition hint.
+* **Flipped Mode:** Displays primary Hanzi in large calligraphic serif typography (`--ink-primary`), followed by stroke order visual hints or example sentences.
+
+
+* **Action Controls:** Grounded dual buttons at container base:
+* `[ ✕ 需复习 ]` (Need Practice) — Styled in muted charcoal/slate.
+* `[ ✓ 已掌握 ]` (Got It) — Styled in `--pine-sage` (`#4A6055`).
+
+
+
+---
+
+### View D: Story Reader
+
+* **Visual Theme:** Distraction-free e-ink interface.
+
+#### 1. Shelf / Genre Selection
+
+* Lists 5 available genres per HSK level:
+1. Daily Life / Slice of Life (生活)
+2. Mystery / Detective (悬疑)
+3. Sci-Fi / Modern (科幻)
+4. Fantasy / Wuxia (武侠)
+5. Historical / Culture (历史)
+
+
+* Each genre item features a line-art emblem (e.g., bamboo scroll for History, sword for Wuxia).
+
+#### 2. Reader Screen (Focus Mode)
+
+* **Header Behavior:** Collapses completely on scroll to maximize vertical reading area.
+* **Footer:** Displays discrete page count (`Page 3 of 8`).
+* **Content Area:** Wide deckle-style side padding, line height `1.8`, bold ink serif Hanzi rendering.
+* **Lock State Display:** Locked chapters display an embossed paper lock icon with the notification: *"Complete Dictation Unit N to unlock this chapter."*
+
+#### 3. Tap-to-Gloss Modal (Interactive Sheet)
+
+* **Trigger:** Tapping any Hanzi character in the story text.
+* **Component Type:** Bottom sheet / floating paper panel (`--bg-xuan-paper`).
+* **Content Blueprint:**
+* Large Hanzi character in ink serif styling.
+* Pinyin representation with explicit tone marks in Cinnabar Red.
+* Concise English definition.
+* Audio replay button `[ 🔊 ]` calling `window.speechSynthesis`.
+
+
+* **Dismissal:** Tapping outside the sheet smoothly closes the overlay without altering scroll position.

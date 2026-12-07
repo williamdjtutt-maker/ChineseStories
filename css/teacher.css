@@ -1,0 +1,835 @@
+/* ==========================================================================
+   For Teachers (教师词表) — On-Screen Curriculum View & Classroom Print PDF
+   ========================================================================== */
+
+.teacher-toolbar {
+  background-color: var(--surface-clay);
+  border: 1px solid var(--border-line-art);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.teacher-toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.teacher-toolbar .pace-pill {
+  padding: 5px 9px;
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+
+.teacher-filter-label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.teacher-select {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  background-color: var(--bg-xuan-paper);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--ink-primary);
+}
+
+.teacher-print-tip {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Unit section card on screen */
+.teacher-unit-block {
+  margin-bottom: 26px;
+}
+
+.teacher-unit-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1.5px solid var(--ink-primary);
+}
+
+.teacher-unit-header > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.teacher-unit-title {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.25;
+}
+
+.teacher-unit-range {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.teacher-unit-print-btn {
+  flex-shrink: 0;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  color: var(--pine-sage);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.teacher-unit-print-btn:hover {
+  color: var(--ink-primary);
+}
+
+/* Scroll wrapper inside 480px mobile shell */
+.teacher-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border-line-art);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-xuan-paper);
+}
+
+.teacher-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.teacher-table th {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background-color: var(--surface-clay);
+  padding: 8px 8px;
+  border-bottom: 1px solid var(--border-strong);
+  white-space: nowrap;
+}
+
+.teacher-table td {
+  padding: 8px 8px;
+  border-bottom: 1px solid var(--border-line-art);
+  vertical-align: top;
+}
+
+.teacher-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.teacher-table tbody tr.row-unit-split td {
+  border-top: 1.5px solid var(--border-strong);
+}
+
+.col-check {
+  width: 48px;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.print-checkbox {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1.25px solid var(--ink-primary);
+  border-radius: 2px;
+  vertical-align: -1px;
+  margin-right: 5px;
+}
+
+.col-hanzi {
+  font-family: var(--font-hanzi);
+  font-size: 1.05rem;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+.col-pinyin {
+  font-family: var(--font-serif);
+  color: var(--seal-cinnabar);
+  white-space: nowrap;
+}
+
+.col-english {
+  font-family: var(--font-serif);
+  color: var(--ink-primary);
+  min-width: 96px;
+}
+
+.teacher-role-tag {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 0 5px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  color: var(--text-muted);
+  vertical-align: 1px;
+}
+
+.col-sentence {
+  font-family: var(--font-hanzi);
+  color: var(--ink-primary);
+  min-width: 145px;
+}
+
+.col-sentence-en {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.teacher-print-header,
+.teacher-unit-print-label {
+  display: none;
+}
+
+/* On-Screen Teacher Grammar Cards (Words + Grammar & Grammar Only) */
+.teacher-grammar-box {
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  background-color: var(--surface-clay);
+  border: 1px solid var(--border-line-art);
+  border-left: 2.5px solid var(--seal-cinnabar);
+  border-radius: var(--radius-sm);
+}
+
+.teacher-grammar-box-label {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--seal-cinnabar);
+  margin-bottom: 6px;
+}
+
+.teacher-grammar-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.teacher-gram-card {
+  padding: 8px 10px;
+  background-color: var(--bg-xuan-paper);
+  border: 1px solid var(--border-line-art);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.teacher-gram-card--full {
+  padding: 12px 14px;
+  border-left: 2.5px solid var(--seal-cinnabar);
+  gap: 5px;
+}
+
+.teacher-gram-title {
+  font-family: var(--font-serif);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.teacher-gram-formula {
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  color: var(--seal-cinnabar);
+  line-height: 1.35;
+}
+
+.teacher-gram-note {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.teacher-gram-ex {
+  font-family: var(--font-hanzi);
+  font-size: 0.84rem;
+  color: var(--ink-primary);
+  margin-top: 2px;
+}
+
+.teacher-gram-ex-en {
+  font-family: var(--font-serif);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.teacher-gram-full-examples {
+  margin-top: 4px;
+  padding-top: 5px;
+  border-top: 1px dashed var(--border-line-art);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.teacher-gram-full-ex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.teacher-gram-full-zh {
+  font-family: var(--font-hanzi);
+  font-size: 0.92rem;
+  color: var(--ink-primary);
+}
+
+.teacher-gram-full-py {
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  color: var(--pine-sage);
+}
+
+.teacher-gram-full-en {
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.teacher-gram-focus {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.teacher-gram-focus-pill {
+  font-family: var(--font-hanzi);
+  font-size: 0.76rem;
+  color: var(--ink-primary);
+  background-color: var(--surface-clay);
+  border: 1px solid var(--border-line-art);
+  border-radius: 3px;
+  padding: 0 5px;
+}
+
+/* Compact 40/page formula bar */
+.teacher-gram-compact-bar {
+  margin-bottom: 8px;
+  padding: 7px 10px;
+  background-color: var(--surface-clay);
+  border: 1px solid var(--border-line-art);
+  border-radius: var(--radius-sm);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px;
+}
+
+.teacher-gram-compact-group {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  color: var(--ink-primary);
+  line-height: 1.4;
+}
+
+.teacher-gram-compact-label {
+  display: block;
+  font-weight: 600;
+  color: var(--seal-cinnabar);
+  text-transform: uppercase;
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+}
+
+.teacher-gram-compact-formula {
+  font-family: var(--font-serif);
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Clean Classroom Print / Save-as-PDF Layout (@media print)
+   Tuned for A4 (210mm x 297mm) to maximize full page space cleanly:
+     - 20 / Page (Standard): 1 Exercise fills 1 full A4 page
+     - 40 / Page (Compact):  1 merged 40-row table (2 Exercises) fills 1 full A4 page
+   ========================================================================== */
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  .app-shell {
+    max-width: none !important;
+    width: 100% !important;
+    min-height: auto !important;
+    border: none !important;
+    background: #ffffff !important;
+  }
+
+  .view-screen {
+    padding: 0 !important;
+    animation: none !important;
+  }
+
+  /* Hide interactive chrome */
+  .top-bar,
+  .section-intro,
+  .teacher-toolbar,
+  .teacher-unit-print-btn,
+  .teacher-print-header,
+  .gloss-sheet,
+  .app-toast,
+  dialog {
+    display: none !important;
+  }
+
+  /* Support printing a single unit when requested */
+  .teacher-sheets[data-print-unit] .teacher-unit-block {
+    display: none !important;
+  }
+
+  .teacher-sheets[data-print-unit] .teacher-unit-block.is-print-target {
+    display: block !important;
+    break-before: auto !important;
+    page-break-before: auto !important;
+  }
+
+  .teacher-unit-block {
+    margin-bottom: 0;
+    break-before: page;
+    page-break-before: always;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .teacher-unit-block:first-child {
+    break-before: auto;
+    page-break-before: auto;
+  }
+
+  .teacher-unit-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1.5px solid #111111;
+    padding-bottom: 5px;
+    margin-bottom: 8px;
+  }
+
+  .teacher-unit-title {
+    font-size: 12.5pt;
+    color: #111111;
+    display: inline;
+    margin-right: 10px;
+  }
+
+  .teacher-unit-range {
+    display: inline;
+    font-size: 9pt;
+    color: #444444;
+  }
+
+  .teacher-unit-print-label {
+    display: inline !important;
+    font-family: var(--font-sans);
+    font-size: 8.5pt;
+    color: #555555;
+  }
+
+  .teacher-table-wrap {
+    overflow: visible !important;
+    border: 1px solid #888888;
+    border-radius: 0;
+    background: #ffffff;
+  }
+
+  /* ---- Mode A: 20 Words / Page (Standard — fills full A4 page) ---- */
+  .teacher-table {
+    table-layout: fixed;
+    width: 100%;
+    font-size: 9.5pt;
+    line-height: 1.35;
+  }
+
+  .teacher-table thead {
+    display: table-header-group;
+  }
+
+  .teacher-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .teacher-table th {
+    background: #f2f2f2 !important;
+    color: #222222 !important;
+    border-bottom: 1px solid #666666;
+    padding: 6px 6px;
+    font-size: 8pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .teacher-table td {
+    padding: 6.5px 6px;
+    border-bottom: 0.6pt solid #cccccc;
+    color: #111111;
+    word-wrap: break-word;
+  }
+
+  .teacher-table tbody tr.row-unit-split td {
+    border-top: 1.5pt solid #555555;
+  }
+
+  .teacher-table th:nth-child(1),
+  .col-check {
+    width: 8%;
+    font-size: 8.5pt;
+  }
+
+  .teacher-table th:nth-child(2),
+  .col-hanzi {
+    width: 11%;
+    font-size: 12pt;
+  }
+
+  .teacher-table th:nth-child(3),
+  .col-pinyin {
+    width: 14%;
+    color: #222222;
+    white-space: normal;
+  }
+
+  .teacher-table th:nth-child(4),
+  .col-english {
+    width: 24%;
+    min-width: 0;
+  }
+
+  .teacher-table th:nth-child(5),
+  .col-sentence {
+    width: 43%;
+    min-width: 0;
+  }
+
+  .col-sentence-en {
+    color: #444444;
+    font-size: 8.2pt;
+    line-height: 1.25;
+    margin-top: 1.5px;
+  }
+
+  .print-checkbox {
+    width: 11px;
+    height: 11px;
+    border: 1px solid #111111;
+    margin-right: 5px;
+  }
+
+  /* ---- Mode B: 40 Words / Page (Compact — 1 merged 40-row table fills 1 A4 page) ---- */
+  .teacher-sheets[data-print-density="40"] .teacher-unit-block {
+    break-before: page;
+    page-break-before: always;
+    margin-bottom: 0;
+  }
+
+  .teacher-sheets[data-print-density="40"] .teacher-unit-block:first-child {
+    break-before: auto;
+    page-break-before: auto;
+  }
+
+  .teacher-sheets[data-print-density="40"] .teacher-unit-header {
+    padding-bottom: 3px;
+    margin-bottom: 4px;
+    border-bottom: 1.25px solid #111111;
+  }
+
+  .teacher-sheets[data-print-density="40"] .teacher-unit-title {
+    font-size: 9.8pt;
+    margin-right: 6px;
+  }
+
+  .teacher-sheets[data-print-density="40"] .teacher-unit-print-label {
+    font-size: 7.8pt;
+  }
+
+  .teacher-sheets[data-print-density="40"] .teacher-table {
+    font-size: 8.1pt;
+    line-height: 1.24;
+  }
+
+  .teacher-sheets[data-print-density="40"] .teacher-table th {
+    padding: 3.5px 5px;
+    font-size: 7pt;
+  }
+
+  .teacher-sheets[data-print-density="40"] .teacher-table td {
+    padding: 3.4px 5px;
+  }
+
+  .teacher-sheets[data-print-density="40"] .col-check {
+    width: 7.5%;
+    font-size: 7.4pt;
+  }
+
+  .teacher-sheets[data-print-density="40"] .col-hanzi {
+    width: 10%;
+    font-size: 9.8pt;
+  }
+
+  .teacher-sheets[data-print-density="40"] .col-pinyin {
+    width: 12.5%;
+  }
+
+  .teacher-sheets[data-print-density="40"] .col-english {
+    width: 22%;
+  }
+
+  .teacher-sheets[data-print-density="40"] .col-sentence {
+    width: 48%;
+  }
+
+  .teacher-sheets[data-print-density="40"] .col-sentence-en {
+    display: inline;
+    margin-top: 0;
+    margin-left: 5px;
+    font-size: 7.2pt;
+    color: #555555;
+  }
+
+  .teacher-sheets[data-print-density="40"] .print-checkbox {
+    width: 9px;
+    height: 9px;
+    margin-right: 4px;
+    vertical-align: -0.5px;
+  }
+
+  /* ---- Grammar Export Print Tuning (A4-safe, 0 page spillover) ---- */
+  .teacher-grammar-box {
+    margin-bottom: 5px;
+    padding: 5px 8px;
+    background: #f8f8f8 !important;
+    border: 0.75pt solid #888888;
+    border-left: 2.2pt solid #333333;
+    border-radius: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .teacher-grammar-box-label {
+    font-size: 6.8pt;
+    color: #222222;
+    margin-bottom: 3px;
+  }
+
+  .teacher-grammar-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .teacher-gram-card {
+    padding: 4px 6px;
+    background: #ffffff !important;
+    border: 0.5pt solid #cccccc;
+    border-radius: 0;
+    gap: 1.5px;
+  }
+
+  .teacher-gram-title {
+    font-size: 8.2pt;
+    color: #111111;
+  }
+
+  .teacher-gram-formula {
+    font-size: 7.6pt;
+    color: #111111;
+    font-weight: 500;
+  }
+
+  .teacher-gram-note {
+    font-size: 7pt;
+    color: #333333;
+    line-height: 1.25;
+  }
+
+  .teacher-gram-ex {
+    font-size: 7.5pt;
+    color: #111111;
+    margin-top: 1px;
+  }
+
+  .teacher-gram-ex-en {
+    font-size: 7pt;
+    color: #444444;
+  }
+
+  /* Slightly tighten 20-row table when Grammar box is included so 1 Exercise stays on 1 A4 page */
+  .teacher-sheets[data-export-mode="both"][data-print-density="20"] .teacher-table {
+    font-size: 8.8pt;
+    line-height: 1.24;
+  }
+
+  .teacher-sheets[data-export-mode="both"][data-print-density="20"] .teacher-table th {
+    padding: 4px 6px;
+    font-size: 7.5pt;
+  }
+
+  .teacher-sheets[data-export-mode="both"][data-print-density="20"] .teacher-table td {
+    padding: 4.3px 6px;
+  }
+
+  .teacher-sheets[data-export-mode="both"][data-print-density="20"] .col-hanzi {
+    font-size: 11pt;
+  }
+
+  .teacher-sheets[data-export-mode="both"][data-print-density="20"] .col-sentence-en {
+    font-size: 7.6pt;
+    line-height: 1.18;
+    margin-top: 1px;
+  }
+
+  /* Compact 40/page + Grammar formula header strip */
+  .teacher-gram-compact-bar {
+    margin-bottom: 4px;
+    padding: 3.5px 6px;
+    background: #f6f6f6 !important;
+    border: 0.6pt solid #888888;
+    border-radius: 0;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .teacher-gram-compact-group {
+    font-size: 6.7pt;
+    line-height: 1.22;
+    color: #111111;
+  }
+
+  .teacher-gram-compact-label {
+    font-size: 6.4pt;
+    color: #222222;
+  }
+
+  .teacher-gram-compact-formula {
+    color: #333333;
+  }
+
+  .teacher-sheets[data-export-mode="both"][data-print-density="40"] .teacher-table td {
+    padding: 2.8px 5px;
+  }
+
+  /* ---- Grammar Only Reference Booklet (flows multiple exercises cleanly per A4 page) ---- */
+  .teacher-sheets[data-export-mode="grammar"] .teacher-unit-block--grammar-only {
+    break-before: auto;
+    page-break-before: auto;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 12px;
+  }
+
+  .teacher-sheets[data-export-mode="grammar"] .teacher-unit-header {
+    padding-bottom: 3px;
+    margin-bottom: 5px;
+    border-bottom: 1.2pt solid #111111;
+  }
+
+  .teacher-sheets[data-export-mode="grammar"] .teacher-unit-title {
+    font-size: 10.5pt;
+  }
+
+  .teacher-sheets[data-export-mode="grammar"] .teacher-gram-card--full {
+    padding: 6px 8px;
+    border: 0.6pt solid #999999;
+    border-left: 2pt solid #222222;
+    gap: 3px;
+  }
+
+  .teacher-sheets[data-export-mode="grammar"] .teacher-gram-title {
+    font-size: 9pt;
+  }
+
+  .teacher-sheets[data-export-mode="grammar"] .teacher-gram-formula {
+    font-size: 8.2pt;
+  }
+
+  .teacher-sheets[data-export-mode="grammar"] .teacher-gram-note {
+    font-size: 7.6pt;
+    line-height: 1.3;
+  }
+
+  .teacher-sheets[data-export-mode="grammar"] .teacher-gram-full-examples {
+    margin-top: 3px;
+    padding-top: 3px;
+    gap: 2px;
+  }
+
+  .teacher-sheets[data-export-mode="grammar"] .teacher-gram-full-zh {
+    font-size: 8.6pt;
+    color: #111111;
+  }
+
+  .teacher-sheets[data-export-mode="grammar"] .teacher-gram-full-py {
+    font-size: 7.4pt;
+    color: #333333;
+  }
+
+  .teacher-sheets[data-export-mode="grammar"] .teacher-gram-full-en {
+    font-size: 7.4pt;
+    color: #444444;
+  }
+
+  .teacher-sheets[data-export-mode="grammar"] .teacher-gram-focus {
+    margin-top: 2px;
+    font-size: 6.8pt;
+    color: #444444;
+  }
+
+  .teacher-sheets[data-export-mode="grammar"] .teacher-gram-focus-pill {
+    font-size: 7.4pt;
+    border: 0.5pt solid #999999;
+    background: #f4f4f4 !important;
+    color: #111111;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
